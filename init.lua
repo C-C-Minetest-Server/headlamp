@@ -1,3 +1,4 @@
+local S = minetest.get_translator("headlamp")
 
 local has_technic = minetest.get_modpath("technic")
 
@@ -142,7 +143,7 @@ if has_technic then
 end
 
 local off_def = merge(base_def, {
-	description = "Headlamp (Off)",
+	description = S("Headlamp (@1)", S("Off")),
 	inventory_image = "headlamp_inv_headlamp_off.png",
 	on_use = function(stack, player)
 		-- Turn headlamp on if there is enough battery left
@@ -154,7 +155,7 @@ local off_def = merge(base_def, {
 })
 
 local on_def = merge(base_def, {
-	description = "Headlamp (On)",
+	description = S("Headlamp (@1)", S("On")),
 	inventory_image = "headlamp_inv_headlamp_on.png",
 	groups = {armor_head = 1, armor_heal = 0, armor_use = 0, not_in_creative_inventory = 1},
 	light_source = 14,
